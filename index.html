@@ -1,0 +1,220 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.phone-wrap{background:#E8E8F0;padding:24px 16px 0;display:flex;justify-content:center;font-family:'Tajawal',sans-serif;flex-direction:column;align-items:center}
+.phone{width:340px;background:#F4F3F8;border-radius:40px;overflow:hidden;border:8px solid #1C1B3A;position:relative}
+.notch{background:#1C1B3A;height:28px;display:flex;align-items:center;justify-content:center}
+.notch-pill{width:80px;height:16px;background:#0d0d1a;border-radius:10px}
+.screen{background:#F4F3F8;min-height:600px}
+.topbar{background:#1C1B3A;padding:14px 16px 18px;direction:rtl}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.greeting{color:rgba(255,255,255,0.6);font-size:11px}
+.parent-name{color:#fff;font-size:16px;font-weight:700}
+.bell-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;position:relative}
+.bell-dot{width:8px;height:8px;background:#FF8C61;border-radius:50%;position:absolute;top:6px;right:6px}
+.child-selector{display:flex;gap:8px}
+.child-pill{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:20px;background:rgba(255,255,255,0.08)}
+.child-pill.active{background:#FF8C61}
+.child-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.child-pill span{font-size:11px;color:#fff;font-weight:500}
+.date-strip{background:#fff;direction:rtl;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #ECEAF2}
+.date-txt{font-size:12px;color:#888}
+.date-days{display:flex;gap:6px}
+.day-btn{width:30px;height:30px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day-btn.active{background:#FF8C61}
+.day-d{font-size:13px;font-weight:700;color:#1C1B3A}
+.day-btn.active .day-d{color:#fff}
+.day-l{font-size:9px;color:#aaa}
+.day-btn.active .day-l{color:rgba(255,255,255,0.8)}
+.mood-row{direction:rtl;padding:12px 14px 6px;display:flex;align-items:center;gap:10px}
+.mood-face{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #FF8C61;background:#FFF3EE}
+.mood-name{font-size:13px;font-weight:700;color:#1C1B3A}
+.mood-sub{font-size:11px;color:#aaa}
+.section-label{direction:rtl;padding:10px 14px 6px;display:flex;align-items:center;gap:6px}
+.sl-line{width:3px;height:16px;background:#FF8C61;border-radius:2px}
+.sl-txt{font-size:13px;font-weight:700;color:#1C1B3A}
+.timeline{direction:rtl;padding:0 14px}
+.tl-item{display:flex;gap:10px;margin-bottom:2px}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.tl-time{font-size:10px;color:#aaa;white-space:nowrap}
+.tl-dot{width:10px;height:10px;border-radius:50%;margin:3px 0;flex-shrink:0}
+.tl-line{width:1px;background:#ECEAF2;flex:1;min-height:16px}
+.tl-card{flex:1;background:#fff;border-radius:14px;border:0.5px solid #ECEAF2;padding:10px 12px;margin-bottom:10px;animation:up .4s ease both}
+.tl-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.tl-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tl-title{font-size:12px;font-weight:700;color:#1C1B3A}
+.tl-tag{margin-right:auto;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:500}
+.tl-body{font-size:11px;color:#888;line-height:1.55}
+.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}
+.meal-item{background:#F9F7FF;border-radius:10px;padding:7px 9px;display:flex;align-items:center;gap:6px}
+.meal-ic{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.meal-name{font-size:11px;color:#555;font-weight:500}
+.meal-eaten{font-size:10px;color:#1D9E75;margin-top:1px}
+.hw-item{background:#FFFBF0;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;margin-top:6px;border:0.5px solid #FAC775}
+.hw-left{display:flex;align-items:center;gap:7px}
+.hw-ic{width:26px;height:26px;border-radius:8px;background:#FAC775;display:flex;align-items:center;justify-content:center}
+.hw-name{font-size:12px;font-weight:700;color:#633806}
+.hw-due{font-size:10px;color:#BA7517}
+.hw-done{width:20px;height:20px;border-radius:6px;background:#1D9E75;display:flex;align-items:center;justify-content:center}
+.hw-pending{width:20px;height:20px;border-radius:6px;border:1.5px solid #FAC775}
+.photo-strip{display:flex;gap:7px;margin-top:7px;padding-bottom:2px}
+.photo-box{flex-shrink:0;width:62px;height:62px;border-radius:12px;overflow:hidden;border:0.5px solid #ECEAF2}
+.sleep-bar-wrap{margin-top:7px}
+.sleep-bar{height:10px;background:#ECEAF2;border-radius:10px;overflow:hidden}
+.sleep-fill{height:100%;background:#534AB7;border-radius:10px;width:75%}
+.sleep-meta{display:flex;justify-content:space-between;margin-top:4px}
+.sleep-meta span{font-size:10px;color:#888}
+.bottom-nav{background:#1C1B3A;padding:10px 0 4px;display:flex;justify-content:space-around;direction:rtl}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.5}
+.nav-btn.active{opacity:1}
+.nav-btn i{font-size:20px;color:#fff}
+.nav-btn span{font-size:9px;color:#fff}
+.nav-center{width:48px;height:48px;border-radius:50%;background:#FF8C61;display:flex;align-items:center;justify-content:center;margin-top:-18px;border:3px solid #1C1B3A}
+.nav-center i{font-size:22px;color:#fff}
+
+.beta-bar{width:340px;margin-top:10px;background:#1C1B3A;border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;direction:rtl}
+.beta-badge{display:inline-flex;align-items:center;gap:5px;background:#FF8C61;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:'Tajawal',sans-serif;letter-spacing:.5px}
+.beta-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.2s ease infinite}
+.beta-txt{font-size:11px;color:rgba(255,255,255,0.5);font-family:'Tajawal',sans-serif}
+
+.credit{width:340px;margin:10px 0 20px;text-align:center;direction:rtl}
+.credit-line{font-size:11px;color:#999;font-family:'Tajawal',sans-serif;margin-bottom:4px}
+.credit-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#0A66C2;color:#fff;font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;padding:5px 14px;border-radius:20px}
+.credit-link i{font-size:13px}
+
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">تطبيق حضانة براعم لأولياء الأمور - نسخة تجريبية</h2>
+
+<div class="phone-wrap">
+<div class="phone">
+  <div class="notch"><div class="notch-pill"></div></div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="greeting">أهلاً،</div><div class="parent-name">أم محمد</div></div>
+        <div class="bell-btn"><i class="ti ti-bell" style="font-size:18px;color:#fff" aria-hidden="true"></i><div class="bell-dot"></div></div>
+      </div>
+      <div class="child-selector">
+        <div class="child-pill active"><div class="child-av" style="background:#fff"><span style="color:#FF8C61;font-size:9px">م</span></div><span>محمد</span></div>
+        <div class="child-pill"><div class="child-av" style="background:rgba(255,255,255,0.2)"><span style="color:#fff;font-size:9px">س</span></div><span>سارة</span></div>
+      </div>
+    </div>
+    <div class="date-strip">
+      <span class="date-txt">الأحد، 1 يونيو</span>
+      <div class="date-days">
+        <div class="day-btn"><div class="day-d">28</div><div class="day-l">خم</div></div>
+        <div class="day-btn"><div class="day-d">29</div><div class="day-l">جم</div></div>
+        <div class="day-btn active"><div class="day-d">1</div><div class="day-l">أحد</div></div>
+        <div class="day-btn"><div class="day-d">2</div><div class="day-l">إث</div></div>
+      </div>
+    </div>
+    <div class="mood-row">
+      <div class="mood-face"><span style="font-size:20px">😄</span></div>
+      <div><div class="mood-name">محمد سعيد اليوم!</div><div class="mood-sub">مزاجه ممتاز منذ الصباح</div></div>
+    </div>
+    <div class="section-label"><div class="sl-line"></div><span class="sl-txt">يومه كاملاً</span></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">7:15</span><div class="tl-dot" style="background:#1D9E75"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#EEF9F4"><i class="ti ti-login" style="font-size:14px;color:#1D9E75" aria-hidden="true"></i></div><span class="tl-title">وصل الحضانة</span><span class="tl-tag" style="background:#EEF9F4;color:#0F6E56">حضور</span></div>
+          <div class="tl-body">وصل محمد بسلام ودخل الفصل بنشاط وابتسامة</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">8:30</span><div class="tl-dot" style="background:#EF9F27"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#FFFBF0"><i class="ti ti-salad" style="font-size:14px;color:#BA7517" aria-hidden="true"></i></div><span class="tl-title">وجبة الإفطار</span><span class="tl-tag" style="background:#EEF9F4;color:#0F6E56">أكل كله</span></div>
+          <div class="tl-body">أكل وجبته بالكامل بشهية ممتازة</div>
+          <div class="meal-grid">
+            <div class="meal-item"><div class="meal-ic" style="background:#FFF3EE"><i class="ti ti-bread" style="font-size:13px;color:#F4845F" aria-hidden="true"></i></div><div><div class="meal-name">خبز وجبن</div><div class="meal-eaten">أكل الكل</div></div></div>
+            <div class="meal-item"><div class="meal-ic" style="background:#EEF9F4"><i class="ti ti-droplet" style="font-size:13px;color:#1D9E75" aria-hidden="true"></i></div><div><div class="meal-name">حليب</div><div class="meal-eaten">شرب كله</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">9:30</span><div class="tl-dot" style="background:#D4537E"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#FFF0F6"><i class="ti ti-palette" style="font-size:14px;color:#D4537E" aria-hidden="true"></i></div><span class="tl-title">نشاط إبداعي</span><span class="tl-tag" style="background:#FFF0F6;color:#993556">فنون</span></div>
+          <div class="tl-body">رسم محمد لوحة جميلة وشارك في نشاط الألوان مع زملائه</div>
+          <div class="photo-strip">
+            <div class="photo-box"><svg viewBox="0 0 62 62" width="62" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="62" height="62" fill="#FFF0F6"/><circle cx="31" cy="28" r="14" fill="#F4C0D1"/><circle cx="25" cy="24" r="5" fill="#D4537E" opacity=".6"/><circle cx="37" cy="32" r="7" fill="#FFD97D" opacity=".7"/><rect x="14" y="42" width="34" height="8" rx="4" fill="#F4C0D1"/></svg></div>
+            <div class="photo-box"><svg viewBox="0 0 62 62" width="62" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="62" height="62" fill="#FFF3EE"/><rect x="10" y="18" width="42" height="30" rx="6" fill="#FFD0BB"/><rect x="18" y="26" width="12" height="14" rx="3" fill="#FF8C61"/><rect x="34" y="26" width="10" height="10" rx="2" fill="#FF8C61" opacity=".5"/></svg></div>
+            <div class="photo-box"><svg viewBox="0 0 62 62" width="62" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="62" height="62" fill="#F0EFFE"/><circle cx="31" cy="26" r="16" fill="#AFA9EC"/><circle cx="24" cy="22" r="6" fill="#534AB7" opacity=".5"/><circle cx="36" cy="30" r="8" fill="#534AB7" opacity=".4"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">11:00</span><div class="tl-dot" style="background:#FF8C61"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#FFF3EE"><i class="ti ti-run" style="font-size:14px;color:#FF8C61" aria-hidden="true"></i></div><span class="tl-title">نشاط حركي</span><span class="tl-tag" style="background:#FFF3EE;color:#993C1D">رياضة</span></div>
+          <div class="tl-body">لعب في الحديقة واشترك في الجري ولعبة الكرة مع أصدقائه</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">12:30</span><div class="tl-dot" style="background:#EF9F27"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#FFFBF0"><i class="ti ti-soup" style="font-size:14px;color:#BA7517" aria-hidden="true"></i></div><span class="tl-title">وجبة الغداء</span><span class="tl-tag" style="background:#FFF3EE;color:#993C1D">أكل نص</span></div>
+          <div class="tl-body">أكل نصف وجبته، كان يلعب أكثر من اللي يأكل اليوم</div>
+          <div class="meal-grid">
+            <div class="meal-item"><div class="meal-ic" style="background:#FFFBF0"><i class="ti ti-bowl" style="font-size:13px;color:#BA7517" aria-hidden="true"></i></div><div><div class="meal-name">أرز ودجاج</div><div class="meal-eaten" style="color:#BA7517">نصف</div></div></div>
+            <div class="meal-item"><div class="meal-ic" style="background:#EEF9F4"><i class="ti ti-apple" style="font-size:13px;color:#1D9E75" aria-hidden="true"></i></div><div><div class="meal-name">فاكهة</div><div class="meal-eaten">أكل الكل</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">1:30</span><div class="tl-dot" style="background:#534AB7"></div><div class="tl-line"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#F0EFFE"><i class="ti ti-moon" style="font-size:14px;color:#534AB7" aria-hidden="true"></i></div><span class="tl-title">وقت القيلولة</span><span class="tl-tag" style="background:#F0EFFE;color:#3C3489">نام</span></div>
+          <div class="tl-body">نام محمد بهدوء لمدة ساعة ونصف</div>
+          <div class="sleep-bar-wrap"><div class="sleep-bar"><div class="sleep-fill"></div></div><div class="sleep-meta"><span>1:30 م</span><span>90 دقيقة</span><span>3:00 م</span></div></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left"><span class="tl-time">3:30</span><div class="tl-dot" style="background:#1D9E75"></div></div>
+        <div class="tl-card">
+          <div class="tl-head"><div class="tl-icon" style="background:#EEF9F4"><i class="ti ti-book" style="font-size:14px;color:#1D9E75" aria-hidden="true"></i></div><span class="tl-title">الواجبات المنزلية</span><span class="tl-tag" style="background:#FFFBF0;color:#854F0B">للبيت</span></div>
+          <div class="tl-body">واجبات اليوم لإتمامها في المنزل</div>
+          <div style="margin-top:6px">
+            <div class="hw-item"><div class="hw-left"><div class="hw-ic"><i class="ti ti-pencil" style="font-size:13px;color:#633806" aria-hidden="true"></i></div><div><div class="hw-name">تمرين الأرقام ١–١٠</div><div class="hw-due">الموعد: غداً الصباح</div></div></div><div class="hw-pending"></div></div>
+            <div class="hw-item" style="margin-top:6px"><div class="hw-left"><div class="hw-ic"><i class="ti ti-abc" style="font-size:13px;color:#633806" aria-hidden="true"></i></div><div><div class="hw-name">كتابة حرف الألف</div><div class="hw-due">الموعد: غداً الصباح</div></div></div><div class="hw-done"><i class="ti ti-check" style="font-size:12px;color:#fff" aria-hidden="true"></i></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="height:14px"></div>
+    <div class="bottom-nav">
+      <div class="nav-btn"><i class="ti ti-message-circle" aria-hidden="true"></i><span>رسائل</span></div>
+      <div class="nav-btn"><i class="ti ti-calendar" aria-hidden="true"></i><span>جدول</span></div>
+      <div class="nav-center"><i class="ti ti-home" style="color:#fff" aria-hidden="true"></i></div>
+      <div class="nav-btn active"><i class="ti ti-report" aria-hidden="true"></i><span>يومية</span></div>
+      <div class="nav-btn"><i class="ti ti-user" aria-hidden="true"></i><span>حسابي</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="beta-bar">
+  <div class="beta-badge"><div class="beta-dot"></div> نسخة تجريبية — Beta v0.1</div>
+  <span class="beta-txt">جميع البيانات تجريبية</span>
+</div>
+
+<div class="credit">
+  <div class="credit-line">تم التطوير بواسطة Nader Elsayed</div>
+  <a class="credit-link" href="https://www.linkedin.com/in/nader-elsayed-5658b3156/" target="_blank">
+    <i class="ti ti-brand-linkedin" aria-hidden="true"></i> تواصل على LinkedIn
+  </a>
+</div>
+
+</div>
